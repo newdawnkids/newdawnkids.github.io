@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WonderNest Learning — Free Educational Printables Library</title>
-  <meta name="description" content="Free printable worksheets across Mathematics, English, Science, Inclusive Learning, Creative Studio, STEM Lab, Teacher's Corner, and Parent's Corner." />
+  <title>WonderNest Learning — Smart Printables &amp; STEM Experiments</title>
+  <meta name="description" content="Free printable worksheets plus 20 complete step-by-step STEM experiments with smart personalized recommendations." />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -14,38 +14,75 @@
         WonderNest Learning
         <span class="tagline">Learn differently. Create freely. Explore endlessly.</span>
       </a>
-      <div style="font-size:0.88rem; font-weight:600; color:var(--sage-dark);">100% Free • Print or Save as PDF</div>
+      <div style="font-size:0.86rem; font-weight:600; color:var(--sage-dark);">100% Free • Print / Save PDF • Smart Recommendations</div>
     </div>
   </header>
 
   <main id="top">
     <section class="hero">
-      <h1>Free Printables &amp; Learning Activities</h1>
-      <p>Every resource below opens a complete, original, ready-to-print worksheet with real exercises, visual supports, and space for children to write or draw.</p>
+      <h1>Explore Experiments &amp; Free Printables</h1>
+      <p>20 complete, ready-to-perform STEM experiments (with materials, safety, step-by-step guides, science explanations &amp; printable worksheets) alongside our 8-category printable library. Like, dislike, or complete activities to personalize your recommendations!</p>
     </section>
 
-    <div class="controls">
-      <input type="search" id="search-box" class="search-input" placeholder="Search worksheets (e.g., fractions, phonics, routine, bridge, reading)..." oninput="renderLibrary()" />
-      <span id="total-badge" class="badge" style="margin:0; font-size:0.85rem; padding:0.4rem 0.85rem;">Loading...</span>
+    <section class="rec-strip" id="rec-strip">
+      <div class="rec-head">
+        <div>
+          <strong style="font-size:1.05rem;">✨ Recommended for You</strong>
+          <div style="font-size:0.83rem; color:var(--muted);">Learns privately from your likes, dislikes, views, and completed activities (saved in your browser).</div>
+        </div>
+        <button class="btn btn-secondary" style="font-size:0.78rem; padding:0.35rem 0.75rem;" onclick="clearRecs()">Reset Preferences</button>
+      </div>
+      <div class="rec-grid" id="rec-grid"></div>
+    </section>
+
+    <div class="section-tabs">
+      <button class="tab-btn active" id="tab-experiments" onclick="switchView('experiments')">🧪 Explore Experiments (20)</button>
+      <button class="tab-btn" id="tab-printables" onclick="switchView('printables')">📚 Free Printables Library</button>
     </div>
 
-    <div class="cat-bar" id="cat-bar">
-      <button class="cat-btn active" data-cat="all" onclick="setCategory('all', this)">All Categories</button>
-      <button class="cat-btn" data-cat="Mathematics" onclick="setCategory('Mathematics', this)">Mathematics</button>
-      <button class="cat-btn" data-cat="English" onclick="setCategory('English', this)">English</button>
-      <button class="cat-btn" data-cat="Science" onclick="setCategory('Science', this)">Science</button>
-      <button class="cat-btn" data-cat="Inclusive Learning" onclick="setCategory('Inclusive Learning', this)">Inclusive Learning</button>
-      <button class="cat-btn" data-cat="Creative Studio" onclick="setCategory('Creative Studio', this)">Creative Studio</button>
-      <button class="cat-btn" data-cat="STEM Lab" onclick="setCategory('STEM Lab', this)">STEM Lab</button>
-      <button class="cat-btn" data-cat="Teacher’s Corner" onclick="setCategory('Teacher’s Corner', this)">Teacher’s Corner</button>
-      <button class="cat-btn" data-cat="Parent’s Corner" onclick="setCategory('Parent’s Corner', this)">Parent’s Corner</button>
-    </div>
+    <!-- EXPERIMENTS VIEW -->
+    <section id="view-experiments">
+      <div class="controls">
+        <input type="search" id="exp-search" class="search-input" placeholder="Search experiments (e.g., rainbow, rocket, crater, magnet, plant)..." oninput="renderExperiments()" />
+        <span id="exp-completed-badge" class="badge" style="margin:0; font-size:0.85rem; padding:0.4rem 0.85rem;">0 / 20 Completed</span>
+      </div>
+      <div class="cat-bar" id="exp-cat-bar">
+        <button class="cat-btn active" onclick="setExpSubject('all', this)">All Subjects</button>
+        <button class="cat-btn" onclick="setExpSubject('Chemistry', this)">Chemistry</button>
+        <button class="cat-btn" onclick="setExpSubject('Physics', this)">Physics</button>
+        <button class="cat-btn" onclick="setExpSubject('Biology', this)">Biology</button>
+        <button class="cat-btn" onclick="setExpSubject('Engineering', this)">Engineering</button>
+        <button class="cat-btn" onclick="setExpSubject('Environmental Science', this)">Environmental Science</button>
+        <button class="cat-btn" onclick="setExpSubject('Earth Science', this)">Earth Science</button>
+        <button class="cat-btn" onclick="setExpSubject('Space Science', this)">Space Science</button>
+      </div>
+      <div class="count-bar" id="exp-count-bar"></div>
+      <div class="grid" id="exp-grid"></div>
+    </section>
 
-    <div class="count-bar" id="count-bar"></div>
-    <div class="grid" id="library-grid"></div>
+    <!-- PRINTABLES VIEW -->
+    <section id="view-printables" style="display:none;">
+      <div class="controls">
+        <input type="search" id="search-box" class="search-input" placeholder="Search worksheets (e.g., fractions, phonics, routine, bridge, reading)..." oninput="renderLibrary()" />
+        <span id="total-badge" class="badge" style="margin:0; font-size:0.85rem; padding:0.4rem 0.85rem;">Loading...</span>
+      </div>
+      <div class="cat-bar" id="cat-bar">
+        <button class="cat-btn active" data-cat="all" onclick="setCategory('all', this)">All Categories</button>
+        <button class="cat-btn" data-cat="Mathematics" onclick="setCategory('Mathematics', this)">Mathematics</button>
+        <button class="cat-btn" data-cat="English" onclick="setCategory('English', this)">English</button>
+        <button class="cat-btn" data-cat="Science" onclick="setCategory('Science', this)">Science</button>
+        <button class="cat-btn" data-cat="Inclusive Learning" onclick="setCategory('Inclusive Learning', this)">Inclusive Learning</button>
+        <button class="cat-btn" data-cat="Creative Studio" onclick="setCategory('Creative Studio', this)">Creative Studio</button>
+        <button class="cat-btn" data-cat="STEM Lab" onclick="setCategory('STEM Lab', this)">STEM Lab</button>
+        <button class="cat-btn" data-cat="Teacher’s Corner" onclick="setCategory('Teacher’s Corner', this)">Teacher’s Corner</button>
+        <button class="cat-btn" data-cat="Parent’s Corner" onclick="setCategory('Parent’s Corner', this)">Parent’s Corner</button>
+      </div>
+      <div class="count-bar" id="count-bar"></div>
+      <div class="grid" id="library-grid"></div>
+    </section>
   </main>
 
-  <div class="modal-backdrop" id="sheet-modal" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <div class="modal-backdrop" id="sheet-modal" role="dialog" aria-modal="true">
     <div class="sheet" id="sheet-content"></div>
   </div>
 
@@ -54,6 +91,8 @@
   </footer>
 
   <script src="library-data.js"></script>
+  <script src="experiments-data.js"></script>
+  <script src="recommender.js"></script>
   <script src="gen.js"></script>
   <script src="app.js"></script>
 </body>
