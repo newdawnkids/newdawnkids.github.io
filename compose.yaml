@@ -24,7 +24,13 @@ services:
     environment:
       WORKER_SHARED_TOKEN: ${WORKER_SHARED_TOKEN:-dev-only-token}
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz')"]
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz')",
+        ]
       interval: 15s
       timeout: 5s
       retries: 5
@@ -38,7 +44,7 @@ services:
     ports:
       - "3000:3000"
     environment:
-      DATABASE_URL: postgres://wn_app:${POSTGRES_PASSWORD:-localdevpassword}@db:5432/wondernest
+      DATABASE_URL: postgres://wn_web:${WEB_DB_PASSWORD:-localwebpassword}@db:5432/wondernest
       WORKER_URL: http://stem-worker:8000
       WORKER_SHARED_TOKEN: ${WORKER_SHARED_TOKEN:-dev-only-token}
       NEXT_PUBLIC_SITE_URL: http://localhost:3000
