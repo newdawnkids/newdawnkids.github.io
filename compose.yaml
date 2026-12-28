@@ -5,10 +5,13 @@ services:
       POSTGRES_DB: wondernest
       POSTGRES_USER: wn_app
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-localdevpassword}
+      WEB_DB_PASSWORD: ${WEB_DB_PASSWORD:-localwebpassword}
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./db/migrations/001_init.sql:/docker-entrypoint-initdb.d/001_init.sql:ro
       - ./db/migrations/002_seed_content.sql:/docker-entrypoint-initdb.d/002_seed_content.sql:ro
+      - ./db/migrations/003_app_role.sql:/docker-entrypoint-initdb.d/003_app_role.sql:ro
+      - ./db/migrations/004_app_password.sql:/docker-entrypoint-initdb.d/004_app_password.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U wn_app -d wondernest"]
       interval: 10s
