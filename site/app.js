@@ -1,55 +1,74 @@
-const questions = [
-  {
-    q: "Which planet is known as the Red Planet?",
-    opts: ["Venus", "Mars", "Jupiter", "Saturn"],
-    ans: 1,
-    exp: "Mars looks red because of iron oxide (rust) on its surface."
-  },
-  {
-    q: "What is 7 × 6?",
-    opts: ["36", "40", "42", "48"],
-    ans: 2,
-    exp: "Seven groups of six equals 42."
-  },
-  {
-    q: "Which part of a plant absorbs water from the soil?",
-    opts: ["Roots", "Leaves", "Petals", "Fruit"],
-    ans: 0,
-    exp: "Roots anchor the plant and soak up water and nutrients."
-  }
-];
-let idx = 0;
-let score = 0;
+const STATE_KEY = "wondernest_v4_state";
+let state = { xp: 0, streak: 0, quizCount: 0 };
+try {
+  const saved = JSON.parse(localStorage.getItem(STATE_KEY) || "null");
+  if (saved) state = { ...state, ...saved };
+} catch {}
 
-function renderQuestion() {
-  const item = questions[idx];
-  document.getElementById("q-text").innerHTML = "<strong>" + item.q + "</strong>";
-  document.getElementById("q-feedback").textContent = "";
-  const box = document.getElementById("q-options");
+function saveState() {
+  localStorage.setItem(STATE_KEY, JSON.stringify(state));
+  document.getElementById("hud-xp").textContent = state.xp;
+  document.getElementById("hud-streak").textContent = state.streak;
+  document.getElementById("hud-level").textContent = "Lv " + (Math.floor(state.xp / 100) + 1);
+}
+
+function switchTab(name) {
+  document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("panel-" + name).classList.add("active");
+  document.querySelector(`.tab-btn[data-tab="${name}"]`).classList.add("active");
+}
+
+function filterLib(cat, btn) {
+  document.querySelectorAll("#panel-library .chip").forEach(c => c.classList.remove("active"));
+  btn.classList.add("active");
+  renderPrintableLibrary(cat);
+}
+
+let currentWS = [];
+function buildWorksheet() {
+  const op = document.getElementById("ws-op").value;
+  const level = Number(document.getElementById("ws-level").value);
+  currentWS = generateWorksheet(op, level, 12);
+  document.getElementById("ws-container").innerHTML = currentWS
+    .map(q => `<div class="ws-item">${q.prompt} = _____</div>`)
+    .join("");
+}
+
+const bank = [
+  { q: "Which planet is known as the Red Planet?", opts: ["Venus", "Mars", "Jupiter"], ans: 1 },
+  { q: "What is 6 × 7?", opts: ["36", "42", "48"], ans: 1 },
+  { q: "Which part of a plant drinks water?", opts: ["Roots", "Petals", "Seeds"], ans: 0 }
+];
+let curQ = bank[0];
+
+function loadNextQuiz() {
+  curQ = bank[Math.floor(Math.random() * bank.length)];
+  document.getElementById("quiz-q").textContent = curQ.q;
+  document.getElementById("quiz-fb").textContent = "";
+  const box = document.getElementById("quiz-opts");
   box.innerHTML = "";
-  item.opts.forEach((opt, i) => {
+  curQ.opts.forEach((opt, i) => {
     const b = document.createElement("button");
+    b.className = "btn btn-light";
     b.textContent = opt;
-    b.onclick = () => checkAnswer(i);
+    b.onclick = () => {
+      state.quizCount += 1;
+      if (i === curQ.ans) {
+        state.xp += 10;
+        state.streak += 1;
+        document.getElementById("quiz-fb").textContent = "Correct! +10 XP";
+      } else {
+        state.streak = 0;
+        document.getElementById("quiz-fb").textContent = "Not quite — try Next Question!";
+      }
+      saveState();
+    };
     box.appendChild(b);
   });
 }
 
-function checkAnswer(choice) {
-  const item = questions[idx];
-  const fb = document.getElementById("q-feedback");
-  if (choice === item.ans) {
-    score += 1;
-    document.getElementById("q-score").textContent = score;
-    fb.textContent = "Correct! " + item.exp;
-  } else {
-    fb.textContent = "Not quite — " + item.exp;
-  }
-}
-
-function nextQuestion() {
-  idx = (idx + 1) % questions.length;
-  renderQuestion();
-}
-
-renderQuestion();
+saveState();
+renderPrintableLibrary("all");
+buildWorksheet();
+loadNextQuiz();

@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+echo "Running WonderNest pre-commit checks..."
+node tests/gen.test.js
+if command -v python3 >/dev/null 2>&1; then
+  python3 build.py
+elif command -v python >/dev/null 2>&1; then
+  python build.py
+fi
