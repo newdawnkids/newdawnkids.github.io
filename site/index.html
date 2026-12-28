@@ -7,39 +7,33 @@
 <meta name="description" content="Free printable addition, subtraction, multiplication and division worksheets with answers. No sign-up, no ads.">
 <link rel="canonical" href="__SITE_URL__">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap">
 </head>
 <body>
-<nav class="top"><a class="brand" href="./">New Dawn</a>
-  <a href="#maker">Make a sheet</a><a href="#grades">Grades</a><a href="#tips">For parents</a><a href="#faq">Questions</a></nav>
+<nav class="top"><a class="brand" href="./"><i></i>New Dawn</a>
+  <a href="#grades">Grades</a><a href="#tips">For parents</a><a href="#faq">Questions</a></nav>
 <header class="hero">
-  <h1>Math practice, ready before the kettle boils</h1>
-  <p>Free printable sheets with answer keys for parents and teachers. No ads, no sign-up.</p>
-  <a class="cta" href="#maker">Make a sheet</a>
+  <h1>A fresh math sheet in three taps</h1>
+  <p>Free to print, with answers. No ads and no sign-up.</p>
 </header>
 <main>
   <section class="maker" id="maker">
-    <h2>Make a sheet</h2>
-    <div class="controls">
-      <label>Grade <select id="grade"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label>
-      <label>Skill <select id="op"><option value="add">Addition</option><option value="sub">Subtraction</option><option value="mul">Multiplication</option><option value="div">Division</option></select></label>
-      <label>Layout <select id="layout"><option value="standard">Standard</option><option value="large">Larger text</option><option value="few">Fewer questions</option></select></label>
-      <button id="make">New questions</button>
-      <button id="print">Print sheet</button>
-      <label><input type="checkbox" id="answers"> Show answers</label>
-    </div>
+    <form class="panel" onsubmit="return false">
+      <fieldset><legend>Grade</legend><label><input type="radio" name="grade" value="1" checked><span>1</span></label><label><input type="radio" name="grade" value="2"><span>2</span></label><label><input type="radio" name="grade" value="3"><span>3</span></label></fieldset>
+      <fieldset class="skills"><legend>Skill</legend><label><input type="radio" name="op" value="add" checked><span><b>+</b> Add</span></label><label><input type="radio" name="op" value="sub"><span><b>−</b> Subtract</span></label><label><input type="radio" name="op" value="mul"><span><b>×</b> Multiply</span></label><label><input type="radio" name="op" value="div"><span><b>÷</b> Divide</span></label></fieldset>
+      <fieldset><legend>Page style</legend><label><input type="radio" name="layout" value="standard" checked><span>20 questions</span></label><label><input type="radio" name="layout" value="large"><span>Large print</span></label><label><input type="radio" name="layout" value="few"><span>Just 6</span></label></fieldset>
+      <button type="button" id="print">Print this sheet</button>
+      <button type="button" id="make">Give me new questions</button>
+      <label class="check"><input type="checkbox" id="answers"> Show answers</label>
+    </form>
     <div id="sheet">
-      <p>Name: ______________ &nbsp; Date: ________</p>
+      <p class="name"><span>Name</span><span>Date</span></p>
       <ol id="questions"></ol>
     </div>
   </section>
   <section id="grades">
     <h2>Pick a grade</h2>
-    <div class="cards">
-      <div><h3>Grade 1</h3><p>Adding and taking away within 10.</p><a href="grade-1-addition-worksheets.html">Addition</a> <a href="grade-1-subtraction-worksheets.html">Subtraction</a></div>
-      <div><h3>Grade 2</h3><p>Numbers to 100 and first times tables.</p><a href="grade-2-addition-worksheets.html">Addition</a> <a href="grade-2-subtraction-worksheets.html">Subtraction</a> <a href="grade-2-multiplication-worksheets.html">Multiplication</a> <a href="grade-2-division-worksheets.html">Division</a></div>
-      <div><h3>Grade 3</h3><p>Numbers to 1,000 and facts to 10 × 10.</p><a href="grade-3-addition-worksheets.html">Addition</a> <a href="grade-3-subtraction-worksheets.html">Subtraction</a> <a href="grade-3-multiplication-worksheets.html">Multiplication</a> <a href="grade-3-division-worksheets.html">Division</a></div>
-    </div>
+    <div class="cards"><div class="g1"><h3>Grade 1</h3><p>Adding and taking away within 10</p><a href="grade-1-addition-worksheets.html">Addition</a><a href="grade-1-subtraction-worksheets.html">Subtraction</a></div><div class="g2"><h3>Grade 2</h3><p>Numbers to 100 and first times tables</p><a href="grade-2-addition-worksheets.html">Addition</a><a href="grade-2-subtraction-worksheets.html">Subtraction</a><a href="grade-2-multiplication-worksheets.html">Multiplication</a><a href="grade-2-division-worksheets.html">Division</a></div><div class="g3"><h3>Grade 3</h3><p>Numbers to 1,000 and facts to 10 × 10</p><a href="grade-3-addition-worksheets.html">Addition</a><a href="grade-3-subtraction-worksheets.html">Subtraction</a><a href="grade-3-multiplication-worksheets.html">Multiplication</a><a href="grade-3-division-worksheets.html">Division</a></div></div>
   </section>
   <section id="tips">
     <h2>Ten calm minutes at the table</h2>

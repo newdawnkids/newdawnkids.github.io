@@ -35,7 +35,9 @@ for g,op,n,tip in pages:
     desc = f"Make and print Grade {g} {n.lower()} practice sheets with answers. Free, no sign-up. New questions every time."
     p = re.sub(r"<title>.*?styles\.css\">", lambda _: head(title,desc,slug(g,n)), index, flags=re.S)
     p = re.sub(r"<h1>.*?</h1>\s*<p>.*?</p>", f'<h1>Grade {g} {n.lower()} worksheets</h1>\n  <p>{tip}</p>', p, flags=re.S)
-    p = p.replace(f'<option value="{g}">', f'<option value="{g}" selected>').replace(f'<option value="{op}">', f'<option value="{op}" selected>')
+    for name, val in (("grade", g), ("op", op)):
+        p = re.sub(f'(name="{name}" value="[^"]*") checked', lambda m: m.group(1), p)
+        p = p.replace(f'name="{name}" value="{val}"', f'name="{name}" value="{val}" checked')
     (out/slug(g,n)).write_text(p)
 urls = [""] + [slug(g,n) for g,_,n,_ in pages]
 (out/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{U}{u}</loc></url>" for u in urls) + "</urlset>\n")
