@@ -1,1 +1,7 @@
-{"name":"new-dawn","private":true,"type":"module","scripts":{"test":"node --test"}}
+{
+  "name": "new-dawn",
+  "version": "2.0.0",
+  "scripts": {
+    "test": "node tests/gen.test.js"
+  }
+}

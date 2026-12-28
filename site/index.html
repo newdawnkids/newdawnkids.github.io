@@ -1,56 +1,72 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Free Printable Math Worksheets for Grades 1-3 | New Dawn</title>
-<meta name="description" content="Free printable addition, subtraction, multiplication and division worksheets with answers. No sign-up, no ads.">
-<link rel="canonical" href="__SITE_URL__">
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WonderNest Learning — Learn differently. Create freely. Explore endlessly.</title>
+  <meta name="description" content="Free printables, inclusive learning supports, STEM experiments, creative activities, and interactive quizzes for children, parents, and teachers." />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-<nav class="top"><a class="brand" href="./"><i></i>New Dawn</a>
-  <a href="#grades">Grades</a><a href="#tips">For parents</a><a href="#faq">Questions</a></nav>
-<header class="hero">
-  <h1>A fresh math sheet in three taps</h1>
-  <p>Free to print, with answers. No ads and no sign-up.</p>
-</header>
-<main>
-  <section class="maker" id="maker">
-    <form class="panel" onsubmit="return false">
-      <fieldset><legend>Grade</legend><label><input type="radio" name="grade" value="1" checked><span>1</span></label><label><input type="radio" name="grade" value="2"><span>2</span></label><label><input type="radio" name="grade" value="3"><span>3</span></label></fieldset>
-      <fieldset class="skills"><legend>Skill</legend><label><input type="radio" name="op" value="add" checked><span><b>+</b> Add</span></label><label><input type="radio" name="op" value="sub"><span><b>−</b> Subtract</span></label><label><input type="radio" name="op" value="mul"><span><b>×</b> Multiply</span></label><label><input type="radio" name="op" value="div"><span><b>÷</b> Divide</span></label></fieldset>
-      <fieldset><legend>Page style</legend><label><input type="radio" name="layout" value="standard" checked><span>20 questions</span></label><label><input type="radio" name="layout" value="large"><span>Large print</span></label><label><input type="radio" name="layout" value="few"><span>Just 6</span></label></fieldset>
-      <button type="button" id="print">Print this sheet</button>
-      <button type="button" id="make">Give me new questions</button>
-      <label class="check"><input type="checkbox" id="answers"> Show answers</label>
-    </form>
-    <div id="sheet">
-      <p class="name"><span>Name</span><span>Date</span></p>
-      <ol id="questions"></ol>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="#top">WonderNest Learning</a>
+      <nav aria-label="Main navigation">
+        <a href="#explore">Explore</a>
+        <a href="#printables">Free Printables</a>
+        <a href="#inclusive">Inclusive Learning</a>
+        <a href="#stem">STEM Lab</a>
+        <a href="#quiz">Quiz &amp; Play</a>
+      </nav>
     </div>
-  </section>
-  <section id="grades">
-    <h2>Pick a grade</h2>
-    <div class="cards"><div class="g1"><h3>Grade 1</h3><p>Adding and taking away within 10</p><a href="grade-1-addition-worksheets.html">Addition</a><a href="grade-1-subtraction-worksheets.html">Subtraction</a></div><div class="g2"><h3>Grade 2</h3><p>Numbers to 100 and first times tables</p><a href="grade-2-addition-worksheets.html">Addition</a><a href="grade-2-subtraction-worksheets.html">Subtraction</a><a href="grade-2-multiplication-worksheets.html">Multiplication</a><a href="grade-2-division-worksheets.html">Division</a></div><div class="g3"><h3>Grade 3</h3><p>Numbers to 1,000 and facts to 10 × 10</p><a href="grade-3-addition-worksheets.html">Addition</a><a href="grade-3-subtraction-worksheets.html">Subtraction</a><a href="grade-3-multiplication-worksheets.html">Multiplication</a><a href="grade-3-division-worksheets.html">Division</a></div></div>
-  </section>
-  <section id="tips">
-    <h2>Ten calm minutes at the table</h2>
-    <ol>
-      <li>Do the first question together and say your thinking aloud.</li>
-      <li>Let your child try a few alone. Buttons or coins are welcome.</li>
-      <li>Stop while it still feels good, and name one thing they did well.</li>
-    </ol>
-  </section>
-  <section id="faq">
-    <h2>Questions</h2>
-    <details><summary>Is it really free?</summary><p>Yes. There is nothing to buy and no account to make.</p></details>
-    <details><summary>Can I use these in class?</summary><p>Yes. Print as many copies as your students need.</p></details>
-    <details><summary>Do you collect information about my child?</summary><p>This site has no forms or accounts. Sheets are made in your browser. Our host and font provider may log technical data such as IP addresses.</p></details>
-  </section>
-</main>
-<footer><p>New Dawn. Free learning help for the grown-ups beside every student. Reading and special needs resources are planned.</p></footer>
-<script type="module" src="app.js"></script>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <span class="tag">Learn differently. Create freely. Explore endlessly.</span>
+      <h1>Where Little Minds Explore Big Ideas!</h1>
+      <p>Discover free printables, creative activities, STEM experiments, interactive quizzes, and inclusive learning resources designed to make learning enjoyable for every child.</p>
+      <a class="btn btn-primary" href="#printables">Explore Free Resources</a>
+      <a class="btn btn-secondary" href="#quiz">Play a Quiz</a>
+    </section>
+
+    <section id="explore">
+      <h2>Explore Learning</h2>
+      <div class="grid">
+        <div class="card" id="printables">
+          <span class="tag">Grades K–6</span>
+          <h3>Free Printables</h3>
+          <p>Addition, subtraction, multiplication, division, alphabet tracing, phonics, and science observation sheets ready to print.</p>
+          <button class="btn btn-secondary" onclick="window.print()">Print This Page</button>
+        </div>
+        <div class="card" id="inclusive">
+          <span class="tag" style="background: var(--sky);">Accessible &amp; Visual</span>
+          <h3>Inclusive Learning</h3>
+          <p>Visual schedules, First-Then boards, emotion cards, sequencing strips, and fine motor activities presented as everyday educational supports.</p>
+        </div>
+        <div class="card" id="stem">
+          <span class="tag" style="background: var(--peach);">Hands-On</span>
+          <h3>STEM Lab</h3>
+          <p>Sink or Float?, Build a Paper Bridge, Make a Rainbow, and plant growth observation using common household items.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="quiz-box" id="quiz">
+      <h2>Today’s Brain Challenge</h2>
+      <p id="q-text"><strong>Loading question...</strong></p>
+      <div class="quiz-options" id="q-options"></div>
+      <p id="q-feedback" aria-live="polite"></p>
+      <p><strong>Score:</strong> <span id="q-score">0</span></p>
+      <button class="btn btn-primary" onclick="nextQuestion()">Next Question</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 WonderNest Learning (New Dawn Kids) — Free resources for parents, teachers, and families.</p>
+  </footer>
+
+  <script src="gen.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

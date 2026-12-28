@@ -1,18 +1,25 @@
-export const MAX = { 1: 10, 2: 100, 3: 1000 };
-export const FACTOR = { 1: 5, 2: 5, 3: 10 };
-export const COUNT = { standard: 20, large: 12, few: 6 };
+function generateQuestion(op, level) {
+  const max = level === 1 ? 10 : level === 2 ? 20 : 50;
+  const a = Math.floor(Math.random() * max) + 1;
+  const b = Math.floor(Math.random() * max) + 1;
+  if (op === "sub") {
+    const hi = Math.max(a, b);
+    const lo = Math.min(a, b);
+    return { prompt: `${hi} - ${lo} = ?`, answer: hi - lo };
+  }
+  if (op === "mul") {
+    const x = Math.floor(Math.random() * 10) + 1;
+    const y = Math.floor(Math.random() * 10) + 1;
+    return { prompt: `${x} × ${y} = ?`, answer: x * y };
+  }
+  if (op === "div") {
+    const y = Math.floor(Math.random() * 9) + 1;
+    const ans = Math.floor(Math.random() * 9) + 1;
+    return { prompt: `${y * ans} ÷ ${y} = ?`, answer: ans };
+  }
+  return { prompt: `${a} + ${b} = ?`, answer: a + b };
+}
 
-export function makeSheet({ grade, op, layout }, rand = Math.random) {
-  const max = MAX[grade], f = FACTOR[grade];
-  const int = (n) => Math.floor(rand() * (n + 1)); // 0..n
-  const make = {
-    add: () => { const a = int(max), b = int(max - a); return [a, "+", b, a + b]; },
-    sub: () => { const a = int(max), b = int(a); return [a, "−", b, a - b]; },
-    mul: () => { const a = int(f), b = int(f); return [a, "×", b, a * b]; },
-    div: () => { const b = 1 + int(f - 1), q = int(f); return [b * q, "÷", b, q]; }, // whole answers, never ÷ 0
-  }[op];
-  return Array.from({ length: COUNT[layout] }, () => {
-    const [a, sign, b, answer] = make();
-    return { text: `${a} ${sign} ${b} =`, answer };
-  });
+if (typeof module !== "undefined") {
+  module.exports = { generateQuestion };
 }
