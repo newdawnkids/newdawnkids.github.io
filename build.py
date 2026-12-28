@@ -19,11 +19,13 @@ pages = [
  (2,"sub","Subtraction","Take away within 100. A number line helps: start at the smaller number and count up to the bigger one."),
  (3,"add","Addition","Sums up to 1,000. Have your child estimate the total first, then check whether the answer is close."),
  (3,"sub","Subtraction","Take away within 1,000. After each answer, add it back to the number taken away to check it."),
+ (2,"mul","Multiplication","Facts up to 5 × 5. Build equal groups with small objects, then count them."),
+ (2,"div","Division","Share objects fairly between people, then count what each one gets."),
+ (3,"mul","Multiplication","Facts up to 10 × 10. Practise a few facts often instead of all at once."),
+ (3,"div","Division","Link each division question to the times table fact behind it."),
 ]
 slug = lambda g,n: f"grade-{g}-{n.lower()}-worksheets.html"
-links = "<nav><h2>Worksheets by grade</h2><ul>" + "".join(
-    f'<li><a href="{slug(g,n)}">Grade {g} {n.lower()} worksheets</a></li>' for g,_,n,_ in pages) + "</ul></nav>\n</main>"
-index = src.replace("</main>", links)
+index = src
 out = pathlib.Path("dist"); out.mkdir(exist_ok=True)
 for f in ["styles.css","app.js","gen.js"]:
     (out/f).write_text(pathlib.Path("site",f).read_text())
@@ -34,7 +36,6 @@ for g,op,n,tip in pages:
     p = re.sub(r"<title>.*?styles\.css\">", lambda _: head(title,desc,slug(g,n)), index, flags=re.S)
     p = re.sub(r"<h1>.*?</h1>\s*<p>.*?</p>", f'<h1>Grade {g} {n.lower()} worksheets</h1>\n  <p>{tip}</p>', p, flags=re.S)
     p = p.replace(f'<option value="{g}">', f'<option value="{g}" selected>').replace(f'<option value="{op}">', f'<option value="{op}" selected>')
-    p = p.replace('<p class="brand">New Dawn</p>', '<p class="brand"><a href="./">New Dawn</a></p>')
     (out/slug(g,n)).write_text(p)
 urls = [""] + [slug(g,n) for g,_,n,_ in pages]
 (out/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{U}{u}</loc></url>" for u in urls) + "</urlset>\n")
