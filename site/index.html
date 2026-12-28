@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WonderNest Learning — Smart Printables &amp; STEM Experiments</title>
-  <meta name="description" content="Free printable worksheets plus 20 complete step-by-step STEM experiments with smart personalized recommendations." />
+  <title>WonderNest Learning — Personalized Printables &amp; STEM Experiments</title>
+  <meta name="description" content="Free printable worksheets plus 20 complete step-by-step STEM experiments with animations, user profiles, and smart recommendations." />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -14,23 +14,27 @@
         WonderNest Learning
         <span class="tagline">Learn differently. Create freely. Explore endlessly.</span>
       </a>
-      <div style="font-size:0.86rem; font-weight:600; color:var(--sage-dark);">100% Free • Print / Save PDF • Smart Recommendations</div>
+      <div class="account-bar">
+        <span id="user-greeting" style="font-size:0.86rem; font-weight:700; color:var(--sage-dark);">Guest Explorer</span>
+        <button class="btn btn-primary" style="padding:0.4rem 0.85rem; font-size:0.8rem;" onclick="openAuthModal()">Account / Sign Up</button>
+        <a class="btn btn-secondary" style="padding:0.4rem 0.85rem; font-size:0.8rem; text-decoration:none;" href="admin.html">Admin</a>
+      </div>
     </div>
   </header>
 
   <main id="top">
     <section class="hero">
       <h1>Explore Experiments &amp; Free Printables</h1>
-      <p>20 complete, ready-to-perform STEM experiments (with materials, safety, step-by-step guides, science explanations &amp; printable worksheets) alongside our 8-category printable library. Like, dislike, or complete activities to personalize your recommendations!</p>
+      <p>20 complete, animated STEM experiments alongside our full printable library. Create a free account so every child gets their own personalized recommendations and progress tracker.</p>
     </section>
 
     <section class="rec-strip" id="rec-strip">
       <div class="rec-head">
         <div>
-          <strong style="font-size:1.05rem;">✨ Recommended for You</strong>
-          <div style="font-size:0.83rem; color:var(--muted);">Learns privately from your likes, dislikes, views, and completed activities (saved in your browser).</div>
+          <strong style="font-size:1.05rem;">✨ Recommended for <span id="rec-user-name">You</span></strong>
+          <div style="font-size:0.83rem; color:var(--muted);">Personalized from your likes, dislikes, views, favourite subjects, and completed activities.</div>
         </div>
-        <button class="btn btn-secondary" style="font-size:0.78rem; padding:0.35rem 0.75rem;" onclick="clearRecs()">Reset Preferences</button>
+        <button class="btn btn-secondary" style="font-size:0.78rem; padding:0.35rem 0.75rem;" onclick="clearRecs()">Reset My Feed</button>
       </div>
       <div class="rec-grid" id="rec-grid"></div>
     </section>
@@ -40,7 +44,6 @@
       <button class="tab-btn" id="tab-printables" onclick="switchView('printables')">📚 Free Printables Library</button>
     </div>
 
-    <!-- EXPERIMENTS VIEW -->
     <section id="view-experiments">
       <div class="controls">
         <input type="search" id="exp-search" class="search-input" placeholder="Search experiments (e.g., rainbow, rocket, crater, magnet, plant)..." oninput="renderExperiments()" />
@@ -60,7 +63,6 @@
       <div class="grid" id="exp-grid"></div>
     </section>
 
-    <!-- PRINTABLES VIEW -->
     <section id="view-printables" style="display:none;">
       <div class="controls">
         <input type="search" id="search-box" class="search-input" placeholder="Search worksheets (e.g., fractions, phonics, routine, bridge, reading)..." oninput="renderLibrary()" />
@@ -92,7 +94,9 @@
 
   <script src="library-data.js"></script>
   <script src="experiments-data.js"></script>
+  <script src="auth.js"></script>
   <script src="recommender.js"></script>
+  <script src="animations.js"></script>
   <script src="gen.js"></script>
   <script src="app.js"></script>
 </body>

@@ -371,3 +371,56 @@ footer {
   gap: 0.45rem;
   margin-top: 0.65rem;
 }
+
+.account-bar { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+.anim-stage {
+  background: linear-gradient(180deg, #f3f7fa 0%, #e8f1f5 100%);
+  border: 1px solid rgba(44,51,56,0.12); border-radius: 12px; padding: 1rem;
+  text-align: center; margin: 0.75rem 0 1rem; overflow: hidden;
+}
+.anim-caption { font-size: 0.8rem; color: var(--muted); margin-top: 0.5rem; font-weight: 600; }
+.anim-cups { display: flex; align-items: flex-end; justify-content: center; gap: 0.35rem; height: 70px; }
+.anim-cup {
+  width: 34px; height: 52px; border: 2px solid #455a64; border-top: none;
+  border-radius: 0 0 6px 6px; position: relative; overflow: hidden; background: #fff;
+}
+.anim-fill { position: absolute; bottom: 0; left: 0; right: 0; animation: rise 3s ease-in-out infinite alternate; }
+.fill-red { background: #ef5350; height: 70%; }
+.fill-orange { background: #ffa726; height: 40%; }
+.fill-blue { background: #42a5f5; height: 75%; }
+.anim-bridge { width: 16px; height: 4px; background: #cfd8dc; margin-bottom: 48px; border-radius: 4px; }
+@keyframes rise { from { height: 28%; } to { height: 78%; } }
+.anim-jar {
+  width: 64px; height: 74px; margin: 0 auto;
+  border: 2px solid #455a64; border-radius: 8px; position: relative; overflow: hidden; background: #fff;
+}
+.anim-liquid { position: absolute; bottom: 0; left: 0; right: 0; height: 45%; background: rgba(126, 87, 194, 0.35); }
+.bubble { position: absolute; bottom: 10px; width: 10px; height: 10px; border-radius: 50%; background: #ab47bc; animation: floatUp 2.2s infinite ease-in; }
+.b1 { left: 10px; animation-delay: 0s; }
+.b2 { left: 26px; animation-delay: 0.5s; width: 8px; height: 8px; }
+.b3 { left: 42px; animation-delay: 1s; }
+.b4 { left: 18px; animation-delay: 1.4s; width: 7px; height: 7px; }
+@keyframes floatUp { 0% { transform: translateY(0); opacity: 0.9; } 100% { transform: translateY(-56px); opacity: 0; } }
+.anim-track { position: relative; height: 44px; border-bottom: 2px dashed #90a4ae; max-width: 340px; margin: 0 auto; }
+.anim-rocket { position: absolute; left: 0; bottom: 6px; font-size: 1.8rem; animation: zoomAcross 2.6s ease-in-out infinite; }
+@keyframes zoomAcross { 0% { left: 0%; } 75% { left: 82%; } 100% { left: 0%; } }
+.anim-cloud { font-size: 2.2rem; }
+.rain-row { display: flex; justify-content: center; gap: 1.1rem; height: 34px; }
+.drop { display: inline-block; animation: fallDown 1.6s infinite linear; }
+.d2 { animation-delay: 0.4s; }
+.d3 { animation-delay: 0.8s; }
+@keyframes fallDown { 0% { transform: translateY(-6px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(24px); opacity: 0; } }
+.crater-wrap { position: relative; height: 72px; }
+.meteor { font-size: 1.6rem; display: inline-block; animation: dropRock 2s infinite ease-in; }
+.ripple { width: 16px; height: 6px; border: 2px solid #8d6e63; border-radius: 50%; margin: 0 auto; animation: expandRing 2s infinite ease-out; }
+@keyframes dropRock { 0% { transform: translateY(-10px); } 55% { transform: translateY(34px); } 100% { transform: translateY(34px); opacity: 0.3; } }
+@keyframes expandRing { 0%, 50% { width: 10px; opacity: 0; } 65% { opacity: 1; } 100% { width: 90px; opacity: 0; } }
+.anim-pulse { font-size: 2.2rem; animation: pulsePop 2s infinite ease-in-out; }
+@keyframes pulsePop { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+.form-field { display: flex; flex-direction: column; gap: 0.25rem; margin-bottom: 0.75rem; }
+.form-field label { font-size: 0.85rem; font-weight: 700; }
+.form-field input, .form-field select { padding: 0.55rem 0.75rem; border-radius: 10px; border: 1px solid rgba(44,51,56,0.22); font-size: 0.95rem; }
+.subj-checks { display: flex; flex-wrap: wrap; gap: 0.5rem; font-size: 0.85rem; }
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.85rem; margin-bottom: 1.25rem; }
+.stat-card { background: var(--card); padding: 1rem; border-radius: var(--radius); box-shadow: var(--shadow); text-align: center; }
+.stat-num { font-size: 1.8rem; font-weight: 800; color: var(--sage-dark); }

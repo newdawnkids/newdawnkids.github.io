@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WonderNest Admin Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">WonderNest Admin<span class="tagline">Owner Analytics &amp; Account Overview</span></a>
+      <div class="account-bar">
+        <a class="btn btn-secondary" style="text-decoration:none;" href="index.html">← Back to Site</a>
+        <button class="btn btn-primary" onclick="exportData()">Export JSON</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="stat-grid" id="stat-grid"></section>
+    <div class="card" style="margin-bottom:1.25rem;">
+      <h2 style="margin-top:0;">Registered Local Accounts</h2>
+      <table class="sheet-table" id="accounts-table">
+        <thead><tr><th>Name</th><th>Age Group</th><th>Favourites</th><th>Views</th><th>Likes</th><th>Completed</th><th>Action</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h2 style="margin-top:0;">Top Experiments (Across Local Profiles)</h2>
+      <table class="sheet-table" id="top-exp-table">
+        <thead><tr><th>Experiment</th><th>Subject</th><th>Total Views</th><th>Likes</th><th>Dislikes</th><th>Completions</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </main>
+  <script src="library-data.js"></script>
+  <script src="experiments-data.js"></script>
+  <script src="auth.js"></script>
+  <script src="recommender.js"></script>
+  <script>
+    function renderAdmin() {
+      const accounts = loadAccounts();
+      const ids = ["guest", ...Object.keys(accounts)];
+      let totalViews = 0, totalLikes = 0, totalDone = 0;
+      const expStats = {};
+      EXPERIMENTS.forEach(e => { expStats[e.id] = { title: e.title, subject: e.subject, views: 0, likes: 0, dislikes: 0, done: 0 }; });
+
+      const tbody = document.querySelector("#accounts-table tbody");
+      tbody.innerHTML = "";
+      ids.forEach(id => {
+        const u = id === "guest" ? { name: "Guest Explorer", ageGroup: "All Ages", favouriteSubjects: [] } : accounts[id];
+        const p = loadProfile(id);
+        const v = Object.values(p.views).reduce((a, b) => a + b, 0);
+        const l = Object.keys(p.likes).length;
+        const d = Object.keys(p.completed).length;
+        totalViews += v; totalLikes += l; totalDone += d;
+        Object.entries(p.views).forEach(([k, c]) => { if (expStats[k]) expStats[k].views += c; });
+        Object.keys(p.likes).forEach(k => { if (expStats[k]) expStats[k].likes += 1; });
+        Object.keys(p.dislikes).forEach(k => { if (expStats[k]) expStats[k].dislikes += 1; });
+        Object.keys(p.completed).forEach(k => { if (expStats[k]) expStats[k].done += 1; });
+
+        const delBtn = id === "guest" ? "—" : `<button class="btn btn-secondary" style="padding:0.25rem 0.6rem; font-size:0.78rem;" onclick="deleteAccount('${id}'); renderAdmin();">Delete</button>`;
+        tbody.innerHTML += `<tr><td>${u.name}</td><td>${u.ageGroup}</td><td>${(u.favouriteSubjects||[]).join(", ")||"—"}</td><td>${v}</td><td>${l}</td><td>${d}</td><td>${delBtn}</td></tr>`;
+      });
+
+      document.getElementById("stat-grid").innerHTML = `
+        <div class="stat-card"><div class="stat-num">${Object.keys(accounts).length}</div><div>User Accounts</div></div>
+        <div class="stat-card"><div class="stat-num">${totalViews}</div><div>Total Views</div></div>
+        <div class="stat-card"><div class="stat-num">${totalLikes}</div><div>Total Likes</div></div>
+        <div class="stat-card"><div class="stat-num">${totalDone}</div><div>Experiments Completed</div></div>
+      `;
+
+      const expRows = Object.values(expStats).sort((a, b) => (b.views + b.likes*2) - (a.views + a.likes*2));
+      document.querySelector("#top-exp-table tbody").innerHTML = expRows.map(s =>
+        `<tr><td>${s.title}</td><td>${s.subject}</td><td>${s.views}</td><td>${s.likes}</td><td>${s.dislikes}</td><td>${s.done}</td></tr>`
+      ).join("");
+    }
+
+    function exportData() {
+      const accounts = loadAccounts();
+      const payload = { accounts, profiles: { guest: loadProfile("guest") } };
+      Object.keys(accounts).forEach(id => { payload.profiles[id] = loadProfile(id); });
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "wondernest-admin-export.json";
+      a.click();
+    }
+
+    renderAdmin();
+  </script>
+</body>
+</html>

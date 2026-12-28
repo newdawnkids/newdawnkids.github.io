@@ -133,6 +133,7 @@ function openExperiment(id) {
     </div>
 
     <div class="sheet-instructions"><strong>Overview:</strong> ${e.intro}</div>
+    ${typeof getExperimentAnimation === "function" ? getExperimentAnimation(e) : ""}
 
     <div class="exp-section">
       <h4>Learning Objectives</h4>
@@ -314,3 +315,75 @@ document.getElementById("sheet-modal").addEventListener("click", (e) => {
 renderRecommendations();
 renderExperiments();
 renderLibrary();
+
+function refreshUserHeader() {
+  const user = getCurrentUser();
+  const g = document.getElementById("user-greeting");
+  const r = document.getElementById("rec-user-name");
+  if (g) g.textContent = user.isGuest ? "Guest Explorer" : `${user.name} (${user.ageGroup})`;
+  if (r) r.textContent = user.isGuest ? "You" : user.name;
+}
+
+function openAuthModal() {
+  const user = getCurrentUser();
+  const content = document.getElementById("sheet-content");
+  const subjects = ["Chemistry","Physics","Biology","Engineering","Environmental Science","Earth Science","Space Science","Mathematics","English"];
+  const signedInBlock = !user.isGuest ? `
+    <div class="sheet-instructions" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+      <span>Signed in as <strong>${user.name}</strong> (${user.ageGroup})</span>
+      <button class="btn btn-secondary" onclick="logoutAccount(); refreshUserHeader(); renderRecommendations(); renderExperiments(); renderLibrary(); closeSheet();">Switch to Guest / Sign Out</button>
+    </div>` : "";
+  content.innerHTML = `
+    <div class="sheet-header">
+      <div><div class="sheet-meta">Easy Local Profile</div><h2 style="margin:0.2rem 0 0;">Sign Up or Log In</h2></div>
+      <button class="btn btn-secondary" onclick="closeSheet()">Close</button>
+    </div>
+    ${signedInBlock}
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1.25rem;">
+      <div>
+        <h3 style="margin-top:0;">Create Free Profile</h3>
+        <div class="form-field"><label>Name</label><input id="su-name" placeholder="e.g., Maya" /></div>
+        <div class="form-field"><label>Email (optional)</label><input id="su-email" type="email" placeholder="parent@example.com" /></div>
+        <div class="form-field"><label>4-Digit PIN (optional)</label><input id="su-pin" type="password" placeholder="e.g., 1234" /></div>
+        <div class="form-field"><label>Age Group</label>
+          <select id="su-age"><option>Ages 3–5</option><option selected>Ages 5–8</option><option>Ages 8–12</option><option>Parent / Teacher</option></select>
+        </div>
+        <div class="form-field"><label>Favourite Subjects</label>
+          <div class="subj-checks">${subjects.map(s => `<label><input type="checkbox" class="su-subj" value="${s}" /> ${s}</label>`).join("")}</div>
+        </div>
+        <button class="btn btn-primary" onclick="handleSignUp()">Create Account &amp; Personalize</button>
+        <div id="su-msg" style="font-size:0.85rem; margin-top:0.4rem; color:#c62828;"></div>
+      </div>
+      <div>
+        <h3 style="margin-top:0;">Returning User</h3>
+        <div class="form-field"><label>Name or Email</label><input id="li-id" placeholder="Maya or email" /></div>
+        <div class="form-field"><label>PIN (if set)</label><input id="li-pin" type="password" /></div>
+        <button class="btn btn-primary" onclick="handleLogin()">Log In</button>
+        <div id="li-msg" style="font-size:0.85rem; margin-top:0.4rem; color:#c62828;"></div>
+        <p style="font-size:0.8rem; color:var(--muted); margin-top:1rem;">Note: Accounts are saved privately in your browser (<code>localStorage</code>) on this static GitHub Pages site.</p>
+      </div>
+    </div>
+  `;
+  document.getElementById("sheet-modal").classList.add("open");
+}
+
+function handleSignUp() {
+  const favs = [...document.querySelectorAll(".su-subj:checked")].map(el => el.value);
+  const res = createAccount({
+    name: document.getElementById("su-name").value,
+    email: document.getElementById("su-email").value,
+    pin: document.getElementById("su-pin").value,
+    ageGroup: document.getElementById("su-age").value,
+    favouriteSubjects: favs
+  });
+  if (!res.ok) { document.getElementById("su-msg").textContent = res.error; return; }
+  refreshUserHeader(); renderRecommendations(); renderExperiments(); renderLibrary(); closeSheet();
+}
+
+function handleLogin() {
+  const res = loginAccount(document.getElementById("li-id").value, document.getElementById("li-pin").value);
+  if (!res.ok) { document.getElementById("li-msg").textContent = res.error; return; }
+  refreshUserHeader(); renderRecommendations(); renderExperiments(); renderLibrary(); closeSheet();
+}
+
+refreshUserHeader();

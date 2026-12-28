@@ -1,24 +1,24 @@
-// WonderNest Smart Recommender (privacy-friendly, browser-only via localStorage)
-const RECOMMENDER_KEY = "wn_user_profile_v1";
-
-function loadProfile() {
-  try {
-    const raw = localStorage.getItem(RECOMMENDER_KEY);
-    if (raw) return JSON.parse(raw);
-  } catch (e) {}
-  return {
-    likes: {},       // itemId -> true
-    dislikes: {},    // itemId -> true
-    completed: {},   // itemId -> true
-    views: {},       // itemId -> count
-    catScores: {},   // category/subject -> score
-    tagScores: {}    // topic/sub -> score
-  };
+// WonderNest Smart Recommender (per-user profiles via localStorage)
+function getProfileKey(uid) {
+  const id = uid || (typeof getCurrentUserId === "function" ? getCurrentUserId() : "guest");
+  return "wn_profile_" + id;
 }
 
-function saveProfile(profile) {
+function emptyProfile() {
+  return { likes: {}, dislikes: {}, completed: {}, views: {}, catScores: {}, tagScores: {} };
+}
+
+function loadProfile(uid) {
   try {
-    localStorage.setItem(RECOMMENDER_KEY, JSON.stringify(profile));
+    const raw = localStorage.getItem(getProfileKey(uid));
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return emptyProfile();
+}
+
+function saveProfile(profile, uid) {
+  try {
+    localStorage.setItem(getProfileKey(uid), JSON.stringify(profile));
   } catch (e) {}
 }
 
@@ -87,11 +87,15 @@ function toggleCompleted(itemId, item) {
 
 function getRecommendations(allItems, count = 4) {
   const p = loadProfile();
+  const user = typeof getCurrentUser === "function" ? getCurrentUser() : { favouriteSubjects: [] };
+  const favs = user.favouriteSubjects || [];
+
   const scored = allItems.map(item => {
     const id = item.id;
     let score = 0;
     const cat = item.subject || item.cat || "General";
     const tag = item.sub || item.difficulty || "General";
+    if (favs.includes(cat)) score += 3;
     score += (p.catScores[cat] || 0) * 1.5;
     score += (p.tagScores[tag] || 0) * 1.0;
     if (p.likes[id]) score -= 1;
@@ -103,10 +107,12 @@ function getRecommendations(allItems, count = 4) {
   return scored.slice(0, count).map(s => s.item);
 }
 
-function resetProfile() {
-  localStorage.removeItem(RECOMMENDER_KEY);
+function resetProfile(uid) {
+  try {
+    localStorage.removeItem(getProfileKey(uid));
+  } catch (e) {}
 }
 
 if (typeof module !== "undefined") {
-  module.exports = { loadProfile, trackView, toggleLike, toggleDislike, toggleCompleted, getRecommendations };
+  module.exports = { loadProfile, trackView, toggleLike, toggleDislike, toggleCompleted, getRecommendations, resetProfile };
 }
