@@ -3,94 +3,58 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WonderNest Learning — Wave 1 Printables & Interactive Learning</title>
-  <meta name="description" content="Free printable math worksheets, inclusive visual supports, parent & teacher sheets, and interactive learning games." />
+  <title>WonderNest Learning — Free Educational Printables Library</title>
+  <meta name="description" content="Free printable worksheets across Mathematics, English, Science, Inclusive Learning, Creative Studio, STEM Lab, Teacher's Corner, and Parent's Corner." />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="#" onclick="switchTab('home'); return false;">
-        <span class="brand-badge">🌟</span>
-        <span>WonderNest Learning</span>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="#top">
+        WonderNest Learning
+        <span class="tagline">Learn differently. Create freely. Explore endlessly.</span>
       </a>
-      <div class="hud">
-        <span class="hud-pill xp">⭐ <span id="hud-xp">0</span> XP</span>
-        <span class="hud-pill streak">🔥 <span id="hud-streak">0</span> Streak</span>
-        <span class="hud-pill tokens">🏅 <span id="hud-level">Lv 1</span></span>
-      </div>
+      <div style="font-size:0.88rem; font-weight:600; color:var(--sage-dark);">100% Free • Print or Save as PDF</div>
     </div>
   </header>
 
-  <nav class="tabs-bar" aria-label="Main sections">
-    <button class="tab-btn active" data-tab="home" onclick="switchTab('home')">🏠 Home</button>
-    <button class="tab-btn" data-tab="library" onclick="switchTab('library')">📚 Printable Library (Wave 1)</button>
-    <button class="tab-btn" data-tab="worksheets" onclick="switchTab('worksheets')">📝 Math Lab</button>
-    <button class="tab-btn" data-tab="quiz" onclick="switchTab('quiz')">🎮 Quiz Arcade</button>
-  </nav>
-
-  <main>
-    <section id="panel-home" class="panel active">
-      <div class="card" style="background: linear-gradient(135deg, var(--sky), var(--cream) 55%, var(--peach)); margin-bottom:1.25rem;">
-        <span style="font-weight:800; color:var(--sage-dark); font-size:0.85rem;">Learn differently. Create freely. Explore endlessly.</span>
-        <h1 style="margin:0.35rem 0 0.5rem;">Wave 1 Printables + Interactive Learning Ready!</h1>
-        <p style="margin:0 0 1rem;">Every card opens a real, write-in printable sheet (Save as PDF or print directly) alongside interactive math and quiz tools.</p>
-        <button class="btn btn-primary" onclick="switchTab('library')">📚 Browse Free Printables</button>
-        <button class="btn btn-accent" onclick="switchTab('worksheets')">📝 Open Math Lab</button>
-      </div>
+  <main id="top">
+    <section class="hero">
+      <h1>Free Printables &amp; Learning Activities</h1>
+      <p>Every resource below opens a complete, original, ready-to-print worksheet with real exercises, visual supports, and space for children to write or draw.</p>
     </section>
 
-    <section id="panel-library" class="panel">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
-        <h2 style="margin:0;">📚 Free Printable Library (Wave 1)</h2>
-        <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
-          <button class="chip active" onclick="filterLib('all', this)">All</button>
-          <button class="chip" onclick="filterLib('math', this)">Math</button>
-          <button class="chip" onclick="filterLib('inclusive', this)">Inclusive Learning</button>
-          <button class="chip" onclick="filterLib('corners', this)">Parent &amp; Teacher</button>
-        </div>
-      </div>
-      <div id="lib-cards" class="grid-3"></div>
-      <div id="sheet-preview"></div>
-    </section>
+    <div class="controls">
+      <input type="search" id="search-box" class="search-input" placeholder="Search worksheets (e.g., fractions, phonics, routine, bridge, reading)..." oninput="renderLibrary()" />
+      <span id="total-badge" class="badge" style="margin:0; font-size:0.85rem; padding:0.4rem 0.85rem;">Loading...</span>
+    </div>
 
-    <section id="panel-worksheets" class="panel">
-      <h2 style="margin-top:0;">📝 Math Worksheet Lab</h2>
-      <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
-        <select id="ws-op" onchange="buildWorksheet()">
-          <option value="add">Addition (+)</option>
-          <option value="sub">Subtraction (−)</option>
-          <option value="mul">Multiplication (×)</option>
-          <option value="div">Division (÷)</option>
-        </select>
-        <select id="ws-level" onchange="buildWorksheet()">
-          <option value="1">Grade 1</option>
-          <option value="2">Grade 2</option>
-          <option value="3">Grade 3</option>
-        </select>
-        <button class="btn btn-primary btn-sm" onclick="buildWorksheet()">🔄 New Sheet</button>
-        <button class="btn btn-warm btn-sm" onclick="window.print()">🖨 Print</button>
-      </div>
-      <div id="ws-container" class="ws-grid"></div>
-    </section>
+    <div class="cat-bar" id="cat-bar">
+      <button class="cat-btn active" data-cat="all" onclick="setCategory('all', this)">All Categories</button>
+      <button class="cat-btn" data-cat="Mathematics" onclick="setCategory('Mathematics', this)">Mathematics</button>
+      <button class="cat-btn" data-cat="English" onclick="setCategory('English', this)">English</button>
+      <button class="cat-btn" data-cat="Science" onclick="setCategory('Science', this)">Science</button>
+      <button class="cat-btn" data-cat="Inclusive Learning" onclick="setCategory('Inclusive Learning', this)">Inclusive Learning</button>
+      <button class="cat-btn" data-cat="Creative Studio" onclick="setCategory('Creative Studio', this)">Creative Studio</button>
+      <button class="cat-btn" data-cat="STEM Lab" onclick="setCategory('STEM Lab', this)">STEM Lab</button>
+      <button class="cat-btn" data-cat="Teacher’s Corner" onclick="setCategory('Teacher’s Corner', this)">Teacher’s Corner</button>
+      <button class="cat-btn" data-cat="Parent’s Corner" onclick="setCategory('Parent’s Corner', this)">Parent’s Corner</button>
+    </div>
 
-    <section id="panel-quiz" class="panel">
-      <div class="card" style="max-width:680px; margin:0 auto;">
-        <h2 style="margin-top:0;">🎮 Quick Brain Challenge</h2>
-        <p id="quiz-q" style="font-size:1.25rem; font-weight:800;"></p>
-        <div id="quiz-opts" style="display:grid; gap:0.5rem;"></div>
-        <p id="quiz-fb" style="font-weight:700;"></p>
-        <button class="btn btn-primary btn-sm" onclick="loadNextQuiz()">Next Question →</button>
-      </div>
-    </section>
+    <div class="count-bar" id="count-bar"></div>
+    <div class="grid" id="library-grid"></div>
   </main>
 
+  <div class="modal-backdrop" id="sheet-modal" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="sheet" id="sheet-content"></div>
+  </div>
+
   <footer>
-    <p>&copy; 2026 WonderNest Learning (New Dawn Kids) — Free printables &amp; interactive tools.</p>
+    <p>&copy; 2026 WonderNest Learning (New Dawn Kids) — Free resources for parents, teachers, and families.</p>
   </footer>
 
+  <script src="library-data.js"></script>
   <script src="gen.js"></script>
-  <script src="printables.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

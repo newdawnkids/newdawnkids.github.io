@@ -5,31 +5,21 @@ function generateQuestion(op, level) {
   if (op === "sub") {
     const hi = Math.max(a, b);
     const lo = Math.min(a, b);
-    return { prompt: `${hi} − ${lo}`, answer: hi - lo, op: "sub" };
+    return { prompt: `${hi} - ${lo} = ?`, answer: hi - lo };
   }
   if (op === "mul") {
-    const m = level === 1 ? 5 : level === 2 ? 10 : 12;
-    const x = Math.floor(Math.random() * m) + 1;
-    const y = Math.floor(Math.random() * m) + 1;
-    return { prompt: `${x} × ${y}`, answer: x * y, op: "mul" };
+    const x = Math.floor(Math.random() * 10) + 1;
+    const y = Math.floor(Math.random() * 10) + 1;
+    return { prompt: `${x} x ${y} = ?`, answer: x * y };
   }
   if (op === "div") {
-    const m = level === 1 ? 5 : level === 2 ? 9 : 12;
-    const y = Math.floor(Math.random() * m) + 1;
-    const ans = Math.floor(Math.random() * m) + 1;
-    return { prompt: `${y * ans} ÷ ${y}`, answer: ans, op: "div" };
+    const y = Math.floor(Math.random() * 9) + 1;
+    const ans = Math.floor(Math.random() * 9) + 1;
+    return { prompt: `${y * ans} / ${y} = ?`, answer: ans };
   }
-  return { prompt: `${a} + ${b}`, answer: a + b, op: "add" };
-}
-
-function generateWorksheet(op, level, count = 12) {
-  const items = [];
-  for (let i = 0; i < count; i++) {
-    items.push(generateQuestion(op, level));
-  }
-  return items;
+  return { prompt: `${a} + ${b} = ?`, answer: a + b };
 }
 
 if (typeof module !== "undefined") {
-  module.exports = { generateQuestion, generateWorksheet };
+  module.exports = { generateQuestion };
 }
