@@ -12,6 +12,7 @@ services:
       - ./db/migrations/002_seed_content.sql:/docker-entrypoint-initdb.d/002_seed_content.sql:ro
       - ./db/migrations/003_app_role.sql:/docker-entrypoint-initdb.d/003_app_role.sql:ro
       - ./db/migrations/004_app_password.sql:/docker-entrypoint-initdb.d/004_app_password.sql:ro
+      - ./db/migrations/005_details.sql:/docker-entrypoint-initdb.d/005_details.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U wn_app -d wondernest"]
       interval: 10s

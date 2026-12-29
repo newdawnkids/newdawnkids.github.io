@@ -1,26 +1,24 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://wondernestlearning.com"),
-  title: {
-    default: "WonderNest Learning — Hands-On STEM Experiments & Printables",
-    template: "%s | WonderNest Learning"
-  },
-  description:
-    "Data-driven, personalized STEM experiments and printable worksheets for kids, parents, and teachers.",
-  openGraph: {
-    type: "website",
-    siteName: "WonderNest Learning",
-    title: "WonderNest Learning — STEM Experiments & Printables",
-    description: "Learn differently. Create freely. Explore endlessly."
-  },
+  title: { default: "WonderNest Learning: experiments and printables", template: "%s | WonderNest Learning" },
+  description: "Hands-on STEM experiments and printable worksheets for children, parents and teachers.",
+  openGraph: { type: "website", siteName: "WonderNest Learning" },
   robots: { index: true, follow: true }
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body style={{ margin: 0, fontFamily: "system-ui, -apple-system, sans-serif", background: "#faf6f0", color: "#2c3338" }}>
+      <body>
+        <nav className="top">
+          <Link href="/" className="brand">🪺 WonderNest</Link>
+          <Link href="/printables">Printables</Link>
+          <Link href="/experiments">Experiments</Link>
+        </nav>
         {children}
       </body>
     </html>

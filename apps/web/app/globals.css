@@ -1,0 +1,21 @@
+*{box-sizing:border-box}
+body{margin:0;font:1.05rem/1.55 ui-rounded,Nunito,"Segoe UI",system-ui,sans-serif;background:#fdf8ee;color:#2b2d3a}
+h1,h2,h3{line-height:1.2}a{color:#35603f}
+.top{display:flex;flex-wrap:wrap;gap:1.25rem;align-items:center;padding:1rem max(1rem,calc(50% - 34rem));background:#fff;border-bottom:1px solid #eadfcb}
+.top a{text-decoration:none;font-weight:700;color:#2b2d3a}.top .brand{margin-right:auto;font-size:1.35rem}
+main{max-width:70rem;margin:auto;padding:1.5rem 1rem 3rem}
+.hero{text-align:center;padding:3rem 1rem;border-radius:2rem;background:linear-gradient(135deg,#dcebd8,#e8e2f5 55%,#fbe3d6)}
+.hero h1{font-size:clamp(2rem,6vw,3.3rem);margin:0 auto .5rem;max-width:18ch}
+.search{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin:1.25rem 0}
+input,select,button{font:inherit;padding:.7rem 1rem;border-radius:2rem;border:2px solid #9bb592;background:#fff;color:#2b2d3a}
+input{min-width:min(20rem,100%)}button{background:#35603f;border-color:#35603f;color:#fff;font-weight:700;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:1rem}
+.card{display:block;background:#fff;border-radius:1.4rem;padding:1.2rem;border-top:10px solid #b9d3b0;box-shadow:0 8px 22px #00000010;text-decoration:none;color:#2b2d3a}
+.card:nth-child(4n+2){border-color:#f2bfa5}.card:nth-child(4n+3){border-color:#c7bce8}.card:nth-child(4n+4){border-color:#f4dc85}
+.card h2,.card h3{margin:.5rem 0;font-size:1.2rem}.tag{display:inline-block;background:#f3efe4;border-radius:1rem;padding:.1rem .7rem;margin:0 .3rem .3rem 0;font-size:.85rem;font-weight:700}
+:focus-visible{outline:3px solid #b85c2e;outline-offset:2px}
+.sheet{max-width:48rem}.safety{background:#fff0c9;border-radius:1rem;padding:.2rem 1.2rem;margin-top:1rem}
+.questions{list-style:none;padding:0;font-size:1.2rem}.questions li{padding:.7rem 0;border-bottom:1px dashed #cfc6b0;white-space:pre-wrap}
+table{width:100%;border-collapse:collapse;background:#fff}th,td{border:1px solid #bbb;padding:.7rem;text-align:left}
+@media print{.top,.no-print{display:none}body{background:#fff}li,tr{break-inside:avoid}}
+.drawbox{height:20rem;border:2px dashed #9bb592;border-radius:1rem;background:#fff;margin:1rem 0}
